@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+mini_wms.db
+*.db-journal
+.DS_Store
