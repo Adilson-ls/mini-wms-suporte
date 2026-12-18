@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-WMS Suporte — Laboratório</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">LABORATÓRIO DE PORTFÓLIO · DADOS FICTÍCIOS</p>
+      <h1>Mini-WMS Suporte</h1>
+      <p>Recebimento, endereçamento, picking FEFO, expedição, inventário e integração com ERP simulada.</p>
+    </div>
+    <button id="resetBtn" class="ghost" type="button">Reiniciar base demo</button>
+  </header>
+
+  <main>
+    <section id="kpis" class="kpis" aria-label="Indicadores"></section>
+
+    <section class="flow" aria-label="Fluxo do armazém">
+      <span>Recebimento</span><b>→</b><span>Endereçamento</span><b>→</b>
+      <span>Picking FEFO</span><b>→</b><span>Expedição</span><b>→</b><span>ERP</span>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>1. Receber mercadoria</h2>
+        <p class="hint">Se o endereço ficar vazio, o sistema sugere um local da zona correta com capacidade.</p>
+        <form id="receiveForm">
+          <label>Documento/NF <input name="document" required placeholder="NF-1001"></label>
+          <label>Produto <select name="sku" id="receiveSku" required></select></label>
+          <div class="row">
+            <label>Esperado <input name="expected_qty" type="number" min="0" required value="24"></label>
+            <label>Recebido <input name="received_qty" type="number" min="0" required value="24"></label>
+          </div>
+          <div class="row">
+            <label>Lote <input name="lot" required placeholder="L-2027-01"></label>
+            <label>Validade <input name="expiry_date" type="date"></label>
+          </div>
+          <label>Endereço manual (opcional) <select name="location_code" id="receiveLocation"></select></label>
+          <button type="submit">Conferir e endereçar</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>2. Criar pedido e gerar picking</h2>
+        <p class="hint">A alocação reserva o saldo e prioriza o lote com validade mais próxima (FEFO).</p>
+        <form id="orderForm">
+          <label>Cliente fictício <input name="customer" required placeholder="Mercado Exemplo"></label>
+          <label>Produto <select name="sku" id="orderSku" required></select></label>
+          <label>Quantidade <input name="qty" type="number" min="1" required value="12"></label>
+          <button type="submit">Alocar saldo e criar tarefas</button>
+        </form>
+        <hr>
+        <h3>Inventário cíclico</h3>
+        <form id="inventoryForm">
+          <label>Saldo/endereço <select name="stock_key" id="inventoryStock" required></select></label>
+          <div class="row">
+            <label>Quantidade contada <input name="counted_qty" type="number" min="0" required></label>
+            <label>Motivo <input name="reason" required placeholder="Contagem cíclica"></label>
+          </div>
+          <button type="submit" class="secondary">Registrar contagem</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Tarefas de picking</h2><span>Concluir com falta também é permitido para simular divergência.</span></div>
+      <div class="table-wrap"><table id="tasksTable"></table></div>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Pedidos</h2>
+        <div class="table-wrap"><table id="ordersTable"></table></div>
+      </article>
+      <article class="card">
+        <h2>Integração ERP simulada</h2>
+        <p class="hint">Eventos têm chave única. Reprocessar um evento concluído não duplica a movimentação.</p>
+        <div class="table-wrap"><table id="eventsTable"></table></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Saldo por endereço, lote e validade</h2>
+      <div class="table-wrap"><table id="stockTable"></table></div>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Recebimentos</h2>
+        <div class="table-wrap"><table id="receiptsTable"></table></div>
+      </article>
+      <article class="card">
+        <h2>Movimentações e auditoria</h2>
+        <div class="table-wrap"><table id="movementsTable"></table></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>Projeto de estudo em Python + SQLite. Não usar para estoque real.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
